@@ -1,0 +1,45 @@
+# Re-downloads the Met Office UK and regional climate series (119 text files) and rebuilds data/*.csv.
+# The Met Office adds each month early in the next and revises recent values, so this runs on the 6th (05:11 UTC).
+# The fetch fails loudly on an HTTP error or a file without its header row; the build fails on an unexpected header
+# or row; the data gate (datasets/datapressr) blocks a shrunk or broken file. When the data changed it commits to
+# main and opens an issue for an agent to update the quoted figures.
+name: update
+on:
+  schedule:
+    - cron: "11 5 6 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Met Office files
+        run: python3 scripts/fetch.py
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/ archive/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Rebuild from new Met Office data"
+          git push origin HEAD:main
+          if git diff --quiet HEAD~1 -- data/; then exit 0; fi
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "uk-climate refreshed on $(date -u +%F): update the quoted figures" --body "The Met Office added or revised data; the data gate passed and it is on main. For an agent (no human review needed): when a year or season completes, update README.md (lede, What stands out), the datapackage.json description and the two views (the warmest-ten threshold 9.53 in the annual chart must still mark exactly ten years; titles, descriptions and end labels; scripts/package.py, then python3 scripts/package.py), and fact-check each changed number against data/. Diff: $(cat /tmp/stat.txt)"
