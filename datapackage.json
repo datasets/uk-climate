@@ -298,7 +298,11 @@
         "marginLeft": 50,
         "x": {
           "tickFormat": "d",
-          "label": null
+          "label": null,
+          "domain": [
+            1884,
+            2026
+          ]
         },
         "y": {
           "grid": true,
@@ -360,7 +364,7 @@
     {
       "name": "uk-summer-temperature",
       "title": "Summer 2026 was the UK's warmest on record, beating 2025",
-      "description": "UK mean air temperature in June to August, °C, 1884 to 2026. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018 and 2006.",
+      "description": "UK mean air temperature in June to August, °C, 1884 to 2026. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018.",
       "resourceName": "uk-climate-seasonal",
       "specType": "plot",
       "spec": {
@@ -368,7 +372,11 @@
         "marginLeft": 50,
         "x": {
           "tickFormat": "d",
-          "label": null
+          "label": null,
+          "domain": [
+            1884,
+            2026
+          ]
         },
         "y": {
           "grid": true,

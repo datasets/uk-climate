@@ -72,7 +72,7 @@ pkg = {
             "specType": "plot",
             "spec": {
                 "height": 360, "marginLeft": 50,
-                "x": {"tickFormat": "d", "label": None},
+                "x": {"tickFormat": "d", "label": None, "domain": [1884, 2026]},
                 "y": {"grid": True, "label": "Mean temperature (°C)", "domain": [6.5, 10.5]},
                 "marks": [
                     {"type": "line", "x": "year", "y": "mean_temp_c", "stroke": "#9ca3af", "filter": [{"field": "region_code", "eq": "UK"}]},
@@ -86,12 +86,12 @@ pkg = {
         {
             "name": "uk-summer-temperature",
             "title": "Summer 2026 was the UK's warmest on record, beating 2025",
-            "description": "UK mean air temperature in June to August, °C, 1884 to 2026. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018 and 2006.",
+            "description": "UK mean air temperature in June to August, °C, 1884 to 2026. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018.",
             "resourceName": "uk-climate-seasonal",
             "specType": "plot",
             "spec": {
                 "height": 320, "marginLeft": 50,
-                "x": {"tickFormat": "d", "label": None},
+                "x": {"tickFormat": "d", "label": None, "domain": [1884, 2026]},
                 "y": {"grid": True, "label": "Summer mean temperature (°C)", "domain": [12, 17]},
                 "marks": [
                     {"type": "line", "x": "year", "y": "mean_temp_c", "stroke": "#111827",
