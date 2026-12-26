@@ -1,6 +1,6 @@
 {
   "name": "uk-climate",
-  "title": "UK Climate: Temperature, Rainfall and Sunshine since 1836",
+  "title": "UK Climate: Rainfall since 1836, Temperature since 1884, Sunshine since 1910",
   "description": "The UK's ten warmest years since the series began in 1884 have all come since 2006, with 2025 the warmest at 10.1 °C, and summer 2026 was the warmest on record. Monthly, seasonal and annual temperature, rainfall, sunshine, rain days and frost days for the UK, its four nations and its climate districts, from the Met Office. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
