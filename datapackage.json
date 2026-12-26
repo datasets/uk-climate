@@ -290,7 +290,7 @@
     {
       "name": "uk-annual-temperature",
       "title": "The UK's ten warmest years since 1884 have all come since 2006",
-      "description": "UK mean air temperature each year, °C, 1884 to 2025; the ten warmest years are marked. 2025 was the warmest at 10.1 °C. The last ten years averaged 9.6 °C, against 8.0 °C in 1884-1913.",
+      "description": "UK mean air temperature each year, °C, since 1884; the ten warmest years are marked. 2025 was the warmest at 10.1 °C. The last ten years averaged 9.6 °C, against 8.0 °C in 1884-1913.",
       "resourceName": "uk-climate-annual",
       "specType": "plot",
       "spec": {
@@ -364,7 +364,7 @@
     {
       "name": "uk-summer-temperature",
       "title": "Summer 2026 was the UK's warmest on record, beating 2025",
-      "description": "UK mean air temperature in June to August, °C, 1884 to 2026. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018.",
+      "description": "UK mean air temperature in June to August, °C, since 1884. 2026 averaged 16.5 °C and 2025 16.1 °C; before that the record was 15.8 °C, in 2018.",
       "resourceName": "uk-climate-seasonal",
       "specType": "plot",
       "spec": {
