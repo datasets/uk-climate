@@ -298,11 +298,7 @@
         "marginLeft": 50,
         "x": {
           "tickFormat": "d",
-          "label": null,
-          "domain": [
-            1884,
-            2026
-          ]
+          "label": null
         },
         "y": {
           "grid": true,
@@ -372,11 +368,7 @@
         "marginLeft": 50,
         "x": {
           "tickFormat": "d",
-          "label": null,
-          "domain": [
-            1884,
-            2026
-          ]
+          "label": null
         },
         "y": {
           "grid": true,
