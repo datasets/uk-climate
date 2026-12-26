@@ -72,7 +72,7 @@ pkg = {
             "specType": "plot",
             "spec": {
                 "height": 360, "marginLeft": 50,
-                "x": {"tickFormat": "d", "label": None},
+                "x": {"tickFormat": "d", "label": None, "domain": [1884, 2030]},
                 "y": {"grid": True, "label": "Mean temperature (°C)", "domain": [6.5, 10.5]},
                 "marks": [
                     {"type": "line", "x": "year", "y": "mean_temp_c", "stroke": "#9ca3af", "filter": [{"field": "region_code", "eq": "UK"}]},
@@ -91,7 +91,7 @@ pkg = {
             "specType": "plot",
             "spec": {
                 "height": 320, "marginLeft": 50,
-                "x": {"tickFormat": "d", "label": None},
+                "x": {"tickFormat": "d", "label": None, "domain": [1884, 2030]},
                 "y": {"grid": True, "label": "Summer mean temperature (°C)", "domain": [12, 17]},
                 "marks": [
                     {"type": "line", "x": "year", "y": "mean_temp_c", "stroke": "#111827",
